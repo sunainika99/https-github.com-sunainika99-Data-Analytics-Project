@@ -1,0 +1,12 @@
+body { font-family: Arial, sans-serif; margin: 30px; background: #f4f6f9; color: #243447; }
+.subtitle { margin-top: -10px; color: #5b6b7b; }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+button { background: #003366; color: white; padding: 12px 20px; border: 0; border-radius: 5px; cursor: pointer; font-size: 15px; }
+button:hover { background: #00509e; }
+button.secondary { background: #5b6b7b; }
+button.secondary:hover { background: #758ca1; }
+table { width: 100%; border-collapse: collapse; background: white; }
+table.summary { max-width: 700px; }
+th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+th { background: #003366; color: white; }
+.chart { max-width: 700px; background: white; padding: 20px; }

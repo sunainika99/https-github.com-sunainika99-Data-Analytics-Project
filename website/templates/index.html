@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E-Commerce Orders Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>E-Commerce Orders Dashboard</h1>
+    <p class="subtitle">Cleaned order data from the SQLite database</p>
+
+    <div class="buttons">
+        <form action="{{ url_for('records') }}" method="get">
+            <button type="submit">Show Records</button>
+        </form>
+        <form action="{{ url_for('summary') }}" method="get">
+            <button type="submit" class="secondary">Show Summary by Status</button>
+        </form>
+    </div>
+
+    {% if show_records %}
+    <h2>Order Records ({{ orders | length }})</h2>
+    <table>
+        <thead><tr>
+            <th>Order ID</th><th>Order Date</th><th>Category</th>
+            <th>Status</th><th>Total</th>
+        </tr></thead>
+        <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order['order_id'] }}</td>
+            <td>{{ order['order_date'] }}</td>
+            <td>{{ order['category'] }}</td>
+            <td>{{ order['status'] }}</td>
+            <td>{{ '%.2f' | format(order['total']) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No records found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% if orders %}
+    <h2>Total Order Value by Category</h2>
+    <div class="chart"><canvas id="categoryChart"></canvas></div>
+    <script>
+        new Chart(document.getElementById('categoryChart'), {
+            type: 'bar',
+            data: {
+                labels: {{ chart_labels | tojson }},
+                datasets: [{label: 'Total order value',
+                            data: {{ chart_values | tojson }},
+                            backgroundColor: 'steelblue'}]
+            },
+            options: {
+                plugins: {legend: {display: false}},
+                scales: {y: {beginAtZero: true, title: {display: true, text: 'Total order value'}}}
+            }
+        });
+    </script>
+    {% endif %}
+    {% endif %}
+
+    {% if show_summary %}
+    <h2>Summary by Order Status</h2>
+    <table class="summary">
+        <thead><tr>
+            <th>Status</th><th>Orders</th><th>Total Value</th><th>Average Order</th>
+        </tr></thead>
+        <tbody>
+        {% for row in summary_rows %}
+        <tr>
+            <td>{{ row['status'] }}</td>
+            <td>{{ row['orders'] }}</td>
+            <td>{{ '%.2f' | format(row['total_value']) }}</td>
+            <td>{{ '%.2f' | format(row['avg_total']) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">No records found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</body>
+</html>
